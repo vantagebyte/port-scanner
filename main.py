@@ -1,5 +1,12 @@
 import socket
 
+COMMON_PORTS = {
+    22: 'SSH',
+    53: 'DNS',
+    80: 'HTTP',
+    443: 'HTTPS',
+    8000: 'Test server',
+}
 
 
 def is_open(host,port):
@@ -14,7 +21,8 @@ closed = 0
 
 for port in range(7990, 8011):
     if is_open(host,port):
-        print(f'Port {port} is open')
+        name = COMMON_PORTS.get(port, 'unknown')
+        print(f'Port {port} is open ({name})')
     else:
         closed += 1 
     
