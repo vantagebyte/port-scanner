@@ -18,6 +18,10 @@ def get_code(host,port):
 
 def check_port(port):
     return port, get_code(host,port)
+
+def print_open(port):
+    name = COMMON_PORTS.get(port, 'unknown')
+    print(f'Port {port} is open ({name})')
     
 host = input('Target (press Enter for this computer): ')
 if host == '':
@@ -41,8 +45,7 @@ with ThreadPoolExecutor(max_workers=20) as pool:
     results = pool.map(check_port, range(start, end+1))
     for port, code in results:
         if code == 0:
-            name = COMMON_PORTS.get(port, 'unknown')
-            print(f'Port {port} is open ({name})')
+            print_open(port)
         elif code == 61:
             closed += 1
         else: 
@@ -50,8 +53,7 @@ with ThreadPoolExecutor(max_workers=20) as pool:
 for port in unsure:
     code = get_code(host, port)
     if code == 0:
-        name = COMMON_PORTS.get(port, 'unknown')
-        print(f'Port {port} is open ({name})') 
+        print_open(port)
     elif code == 61:
         closed += 1
     else:
