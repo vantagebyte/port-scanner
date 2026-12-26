@@ -10,6 +10,7 @@ COMMON_PORTS = {
     8000: 'Test server',
 }
 
+open_lines = []
 
 def get_code(host,port):
     with socket.socket() as s:
@@ -27,7 +28,9 @@ def system_name(port):
     
 def print_open(port):
     name = COMMON_PORTS.get(port, system_name(port))
-    print(f'Port {port} is open ({name})')
+    line = f'Port {port} is open ({name})'
+    print(line)
+    open_lines.append(line)
 
 def main():       
     global host
@@ -78,6 +81,9 @@ def main():
     print(f'{closed} ports closed')
     word = 'port' if no_answer == 1 else 'ports'
     print(f'{no_answer} {word} gave no answer')
+    with open('results.txt', 'w') as f:
+        for line in open_lines:
+            f.write(line + '\n')
 
 if __name__ == '__main__':
     main()

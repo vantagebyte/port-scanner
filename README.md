@@ -7,6 +7,7 @@ A Python tool that checks which ports are open on a computer.
 - Names the service on each open port
 - Re-checks ports that didn't answer
 - Handles invalid addresses and port numbers
+- Saves the open ports to `results.txt`
 
 ## How to run
 Needs Python 3, with nothing extra to install.
