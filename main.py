@@ -19,8 +19,14 @@ def get_code(host,port):
 def check_port(port):
     return port, get_code(host,port)
 
+def system_name(port):
+    try:
+        return socket.getservbyport(port, 'tcp')
+    except OSError:
+        return 'unknown'
+    
 def print_open(port):
-    name = COMMON_PORTS.get(port, 'unknown')
+    name = COMMON_PORTS.get(port, system_name(port))
     print(f'Port {port} is open ({name})')
     
 host = input('Target (press Enter for this computer): ')
