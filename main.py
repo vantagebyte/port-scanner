@@ -29,9 +29,17 @@ def print_open(port):
     name = COMMON_PORTS.get(port, system_name(port))
     print(f'Port {port} is open ({name})')
     
-host = input('Target (press Enter for this computer): ')
-if host == '':
-    host = '127.0.0.1'
+while True:
+    host = input('Target (press Enter for this computer): ')
+    if host == '':
+        host = '127.0.0.1'
+    try:
+        socket.gethostbyname(host)
+        address = socket.gethostbyname(host)
+        print(f'Scanning {address}')
+        break
+    except socket.gaierror:
+        print(f'Could not find {host}, check the spelling')
 closed = 0
 unsure = []
 no_answer = 0
