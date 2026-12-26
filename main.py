@@ -74,4 +74,5 @@ for port in unsure:
         no_answer += 1
         
 print(f'{closed} ports closed')
-print(f'{no_answer} port gave no answer')
+word = 'port' if no_answer == 1 else 'ports'
+print(f'{no_answer} {word} gave no answer')
